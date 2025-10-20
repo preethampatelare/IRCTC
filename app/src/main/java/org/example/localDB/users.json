@@ -1,0 +1,37 @@
+[
+
+  {
+    "user_id": "12345",
+    "name": "shashi preetham",
+    "hashsed_password": "abcd@shashi123",
+    "tickets_booked": [
+      {
+        "source": "Bangalore",
+        "destination": "Hyderabad",
+        "date_of_travel": "2023-12-08T18:30:00Z",
+        "train": {
+          "train_id": "babc",
+          "train_no": "123456",
+          "seats": [
+            [0,0,0,0,0],
+            [0,0,0,0,0],
+            [0,0,0,0,0],
+            [0,0,0,0,0],
+            [0,0,0,0,0]
+          ],
+          "station_timings": {
+            "Bangalore": "13:50:00",
+            "Chennai": "20:20:20",
+            "Hyderabad": "04:45:20"
+          },
+          "station": [
+            "Bangalore",
+            "Chennai",
+            "Hyderabad"
+          ]
+        }
+      }
+    ]
+  }
+
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "train_id": "babc",
+    "train_no": "123456",
+    "seats": [
+      [0,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,0]
+    ],
+    "station_timings": {
+      "Bangalore": "13:50:00",
+      "Chennai": "20:20:20",
+      "Hyderabad": "04:45:20"
+    },
+    "station": [
+      "Bangalore",
+      "Chennai",
+      "Hyderabad"
+    ]
+  },
+  {
+    "train_id": "aabc",
+    "train_no": "654321",
+    "seats": [
+      [0,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,0],
+      [0,0,0,0,0]
+    ],
+    "station_timings": {
+      "Hyderabad": "13:50:00",
+      "Chennai": "20:20:20",
+      "Bangalore": "04:45:20"
+    },
+    "station": [
+      "Hyderabad",
+      "Chennai",
+      "Bangalore"
+    ]
+  }
+]
