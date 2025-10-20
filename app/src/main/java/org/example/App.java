@@ -3,8 +3,94 @@
  */
 package org.example;
 
+import org.example.Util.UserServiceUtil;
+import org.example.entities.Train;
+import org.example.entities.User;
+import org.example.services.UserBookingService;
+
+import java.io.IOException;
+import java.util.*;
+
 public class App {
     public static void main(String[] args) {
-
+        System.out.println("Running Train Booking System");
+        Scanner scanner = new Scanner(System.in);
+        int option = 0;
+        UserBookingService userBookingService;
+        try {
+            userBookingService = new UserBookingService();
+        } catch (IOException ex) {
+            System.out.println("There is something wrong");
+            return;
+        }
+        while (option != 7) {
+            System.out.println("Choose option");
+            System.out.println("1. Sign up");
+            System.out.println("2. Login");
+            System.out.println("3. Fetch Bookings");
+            System.out.println("4. Search Trains");
+            System.out.println("5. Book a Seat");
+            System.out.println("6. Cancel my Booking");
+            System.out.println("7. Exit the App");
+            option = scanner.nextInt();
+            Train trainSelectedForBooking = new Train();
+            switch (option) {
+                case 1:
+                    System.out.println("Enter the username to signup");
+                    String nameToSignUp = scanner.next();
+                    System.out.println("Enter the password to signup");
+                    String passwordToSignUp = scanner.next();
+                    User userToSignup = new User(nameToSignUp, passwordToSignUp, UserServiceUtil.hashPassword(passwordToSignUp), UUID.randomUUID().toString(), new ArrayList<>());
+                    userBookingService.signUp(userToSignup);
+                    break;
+                case 2:
+                    System.out.println("Enter the username to login");
+                    String nameToLogin = scanner.next();
+                    System.out.println("Enter the password to login");
+                    String passwordToLogin = scanner.next();
+                    User userToLogin = new User(nameToLogin, passwordToLogin, UserServiceUtil.hashPassword(passwordToLogin), UUID.randomUUID().toString(), new ArrayList<>());
+                    try {
+                        userBookingService = new UserBookingService(userToLogin);
+                    } catch (IOException ex) {
+                        return;
+                    }
+                    break;
+                case 3:
+                    System.out.println("fetching Train Booking Details");
+                    userBookingService.fetchBooking();
+                    break;
+                case 4:
+                    System.out.println("Enter Source Station");
+                    String source = scanner.nextLine();
+                    System.out.println("Enter destination address");
+                    String destination = scanner.nextLine();
+                    ArrayList<Train> trains = userBookingService.getTrains(source,destination);
+                    int index = 0;
+                    for(Train train : trains){
+                        System.out.println(String.format("Index: %s Ticket ID: %s Train number: %s from: %s to: %s starts at: %s drops at: %s", index++, train.getTrainID(), train.getTrainNumber(), source, destination, train.getStationTimes().get(source),train.getStationTimes().get(destination)));
+                    }
+                    trainSelectedForBooking = trains.get(scanner.nextInt());
+                    return;
+                case 5:
+                    System.out.println("Select a seat out of these seats");
+                    ArrayList<ArrayList<Integer>> seats = userBookingService.fetchSeats(trainSelectedForBooking);
+                    for(List<Integer> row : seats){
+                        System.out.println(row);
+                    }
+                    System.out.println("enter the row and column to select the seats");
+                    System.out.println("enter the row number: ");
+                    int row = scanner.nextInt();
+                    System.out.println("enter the colum number: ");
+                    int col = scanner.nextInt();
+                    boolean bookingStatus = userBookingService.bookSeat(trainSelectedForBooking,row,col);
+                    if(bookingStatus){
+                        System.out.println("Ticket Booked Successfully");
+                    }
+                    else{
+                        System.out.println("Unable to book ticket check again properly");
+                    }
+            }
+        }
     }
 }
+
